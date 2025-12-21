@@ -3,8 +3,8 @@ import datetime
 import time
 import os
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN")
-CHAT_ID = os.environ.get("CHAT_ID")
+BOT_TOKEN = os.environ.get("8339626461:AAGaNujgo0hZOWxClgC6l-sV_8W4ol8XJSs")
+CHAT_ID = os.environ.get("-1003698273008")
 
 def send_signal(msg):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
