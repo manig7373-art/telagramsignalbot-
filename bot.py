@@ -14,6 +14,9 @@ async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await update.message.reply_text("Trading pathi kelvi kelu, naan explain pannuren 👍")
 
-app = ApplicationBuilder().token(8339626461:AAGuXU4CVaEginU4F4x6lGsaiR108wLAMGU).build()
+app = ApplicationBuilder().token(BOT_TOKEN = "8339626461:AAGuXU4CVaEginU4F4x6lGsaiR108wLAMGU"
+
+app = ApplicationBuilder().token(BOT_TOKEN).build()
+).build()
 app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, reply))
 app.run_polling()
