@@ -1,6 +1,6 @@
 from telegram.ext import Updater, MessageHandler, Filters
 
-BOT_TOKEN = "8339626461:AAGuXU4CVaEginU4F4x6lGsaiR108wLAMGU"
+BOT_TOKEN = "8467292738:AAHfwVCfUaZ2dovOJs6Px3dGKv119RpwC5Q"
 
 def reply(update, context):
     if update.message is None or update.message.text is None:
