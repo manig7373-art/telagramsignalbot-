@@ -14,6 +14,17 @@ def reply(update, context):
         update.message.reply_text("NIFTY pathi kelvi kelu 📊")
     else:
         update.message.reply_text("Trading pathi kelvi kelu 👍")
+    elif "market state" in text:
+        update.message.reply_text(
+            "📊 Market State Analysis\n\n"
+            "Ippo market clear trend illaama sideways-aa move aaguthu.\n"
+            "Buyers & sellers balance-la irukkura madhiri.\n\n"
+            "Indha state-la frequent trades edukkaradhu risk adhigam.\n"
+            "Best option:\n"
+            "- Breakout confirmation wait pannunga\n"
+            "- Allathu clear trend develop aagum vara patience\n\n"
+            "👉 No clarity = No trade (capital safety first)"
+        )
 
 
     if "hi" in text or "hello" in text:
