@@ -1,21 +1,22 @@
-from telegram import Update
-from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
+from telegram.ext import Updater, MessageHandler, Filters
 
-# ✅ BOT TOKEN – quotes mandatory
 BOT_TOKEN = "8339626461:AAGuXU4CVaEginU4F4x6lGsaiR108wLAMGU"
 
-async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
+def reply(update, context):
     text = update.message.text.lower()
 
     if "hi" in text or "hello" in text:
-        await update.message.reply_text("Vanakkam 🙏 Naan BUJJI Trading Bot 🤖")
+        update.message.reply_text("Vanakkam 🙏 Naan BUJJI Trading Bot 🤖")
     elif "nifty" in text:
-        await update.message.reply_text("NIFTY pathi kelvi kelu 📊")
+        update.message.reply_text("NIFTY pathi kelvi kelu 📊")
     else:
-        await update.message.reply_text("Trading pathi kelvi kelu 👍")
+        update.message.reply_text("Trading pathi kelvi kelu 👍")
 
-# ✅ IMPORTANT: token variable only passed here
-app = ApplicationBuilder().token(BOT_TOKEN).build()
-app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, reply))
-app.run_polling()
+updater = Updater(BOT_TOKEN, use_context=True)
+dp = updater.dispatcher
+
+dp.add_handler(MessageHandler(Filters.text & ~Filters.command, reply))
+
+updater.start_polling()
+updater.idle()
 
