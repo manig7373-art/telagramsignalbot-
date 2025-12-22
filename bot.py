@@ -2,7 +2,7 @@ import os
 from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
 
-BOT_TOKEN = os.getenv("8339626461:AAHEauNsGynH7Bt8R_NGlu-dxV60KeowcH4")
+BOT_TOKEN = os.getenv("8339626461:AAFYZMGfRBqPcSOiQTap83S0VVuBmZGRMQQ")
 
 async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text.lower()
