@@ -2,7 +2,7 @@ import os
 from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
 
-BOT_TOKEN = os.getenv("8339626461:AAFYZMGfRBqPcSOiQTap83S0VVuBmZGRMQQ")
+BOT_TOKEN = os.getenv("8339626461:AAGuXU4CVaEginU4F4x6lGsaiR108wLAMGU")
 
 async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text.lower()
@@ -14,6 +14,6 @@ async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
     else:
         await update.message.reply_text("Trading pathi kelvi kelu, naan explain pannuren 👍")
 
-app = ApplicationBuilder().token(BOT_TOKEN).build()
+app = ApplicationBuilder().token(8339626461:AAGuXU4CVaEginU4F4x6lGsaiR108wLAMGU).build()
 app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, reply))
 app.run_polling()
