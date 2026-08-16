@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/elephant/ElephantController.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/elephant/ElephantNeeds.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/elephant/ElephantCombat.gd" id="3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 1.7
+height = 4.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 1.8
+height = 4.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 1.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
+top_radius = 0.22
+bottom_radius = 0.38
+height = 2.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tusk"]
+top_radius = 0.05
+bottom_radius = 0.12
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_elephant"]
+albedo_color = Color(0.38, 0.38, 0.36, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tusk"]
+albedo_color = Color(0.9, 0.84, 0.65, 1)
+
+[node name="PlayerElephant" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_body")
+surface_material_override/0 = SubResource("Mat_elephant")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.4, -2.2)
+mesh = SubResource("SphereMesh_head")
+surface_material_override/0 = SubResource("Mat_elephant")
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.35, -3.2)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_trunk")
+surface_material_override/0 = SubResource("Mat_elephant")
+
+[node name="TuskL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.55, 0.7, -3.25)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_tusk")
+surface_material_override/0 = SubResource("Mat_tusk")
+
+[node name="TuskR" type="MeshInstance3D" parent="."]
+position = Vector3(0.55, 0.7, -3.25)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CylinderMesh_tusk")
+surface_material_override/0 = SubResource("Mat_tusk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Needs" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Combat" type="Node3D" parent="."]
+script = ExtResource("3")
