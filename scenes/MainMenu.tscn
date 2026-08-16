@@ -1,0 +1,50 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1"]
+[node name="MainMenu" type="Control"]
+script = ExtResource("1")
+[node name="Title" type="Label" parent="."]
+offset_left = 430.0
+offset_top = 80.0
+offset_right = 850.0
+offset_bottom = 150.0
+text = "YAANAI"
+[node name="NewGame" type="Button" parent="."]
+offset_left = 510.0
+offset_top = 210.0
+offset_right = 770.0
+offset_bottom = 255.0
+text = "New Game"
+[node name="Continue" type="Button" parent="."]
+offset_left = 510.0
+offset_top = 270.0
+offset_right = 770.0
+offset_bottom = 315.0
+text = "Continue"
+[node name="SettingsButton" type="Button" parent="."]
+offset_left = 510.0
+offset_top = 330.0
+offset_right = 770.0
+offset_bottom = 375.0
+text = "Settings"
+[node name="Quit" type="Button" parent="."]
+offset_left = 510.0
+offset_top = 390.0
+offset_right = 770.0
+offset_bottom = 435.0
+text = "Quit"
+[node name="Settings" type="Panel" parent="."]
+visible = false
+offset_left = 820.0
+offset_top = 210.0
+offset_right = 1180.0
+offset_bottom = 500.0
+[node name="SettingsText" type="Label" parent="Settings"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 330.0
+offset_bottom = 260.0
+text = "Settings\nGraphics Quality: Medium\nResolution: 1280x720\nFullscreen: configurable\nMaster/Music/Effects volume\nMouse and camera sensitivity\nControls are editable in Project Settings Input Map."
+[connection signal="pressed" from="NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
